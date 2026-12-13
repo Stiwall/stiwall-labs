@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usa Claude Code gratis con Free Claude Code · Stiwall Labs</title>
+<meta name="description" content="Guía gratuita de Stiwall Labs: Free Claude Code con modelos gratis de otros proveedores.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0E14;--ink2:#111723;--line:#232c3b;--text:#EAF0F8;--muted:#9AA6B8;--sig:#FFD400;--cob:#4D7CFE}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 'Geist','Inter',system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;align-items:center;gap:10px;font:500 13px/1 'Geist Mono','JetBrains Mono',monospace;color:var(--muted);margin-bottom:28px}
+.top a{color:var(--muted);text-decoration:none}
+.palabra{display:inline-block;background:var(--sig);color:var(--ink);font:700 13px/1 'Geist Mono','JetBrains Mono',monospace;padding:6px 9px;border-radius:6px;letter-spacing:.04em}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-.02em;margin:14px 0 6px;font-weight:700;text-wrap:balance}
+.meta{color:var(--muted);font-size:14px;margin:0 0 26px}
+h2{font-size:20px;margin:34px 0 10px;font-weight:650}
+p{margin:0 0 14px}
+a{color:var(--cob)}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+code{font:500 14px/1.5 'Geist Mono','JetBrains Mono',monospace;background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+pre{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:10px 0 16px}
+pre code{background:none;border:0;padding:0;white-space:pre-wrap;word-break:break-all}
+.caja{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.caja p:last-child{margin:0}
+.lista-guias{list-style:none;padding:0}
+.lista-guias li{margin:0 0 10px}
+.lista-guias a{display:block;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--text);text-decoration:none;font-weight:600}
+.lista-guias span{display:block;color:var(--muted);font-weight:400;font-size:14px;margin-top:4px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--text)}
+@media print{:root{--ink:#fff;--ink2:#fff;--line:#bbb;--text:#111;--muted:#555;--cob:#1a3fb0}body{font-size:12pt}.palabra{border:1px solid #111;background:#fff;color:#111}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<div class="top"><a href="/">stiwall.dev</a><span>/</span><a href="/guias/">guías</a></div>
+<span class="palabra">CLAUDE</span>
+<h1>Usa Claude Code gratis con Free Claude Code</h1>
+<p class="meta">Stiwall Labs · @stiwall · 12-dic-2026</p>
+
+<h2>Qué es</h2>
+<p>Free Claude Code es un programa de código abierto que hace de puente: abres Claude Code igual que siempre, pero quien responde son modelos gratis de otros proveedores (NVIDIA, DeepSeek, Qwen y más). No es de Anthropic y no son los modelos de Claude: la calidad es menor y los planes gratis tienen límites de uso.</p>
+<h2>Paso a paso</h2>
+<ol>
+<li>Instala con un solo comando (Mac o Linux, en la terminal):
+<pre><code>curl -fsSL https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.sh | sh</code></pre>
+En Windows se instala desde la página del proyecto en GitHub.</li>
+<li>Saca tu clave gratis de NVIDIA: entra a <a href="https://build.nvidia.com/settings/api-keys" rel="noopener" target="_blank">build.nvidia.com/settings/api-keys</a>, crea tu cuenta y genera una API key.</li>
+<li>Arranca el panel: escribe <code>fcc-server</code> en la terminal y abre la dirección que te muestra en el navegador.</li>
+<li>En el panel, pega tu clave de NVIDIA, elige el modelo (el que viene por defecto sirve para empezar) y dale a Apply (aplicar).</li>
+<li>Escribe <code>fcc-claude</code> en la terminal y se abre Claude Code sin pagar nada.</li>
+<li>En el panel puedes añadir modelos de respaldo: si uno se cae o llegas al límite, salta solo al siguiente. También funciona con Codex y otros agentes.</li>
+</ol>
+<h2>Cuidados importantes</h2>
+<ul>
+<li>Tu código viaja a los servidores del proveedor que elijas. No lo uses con datos sensibles ni de clientes.</li>
+<li>Los planes gratis tienen límites (NVIDIA permite unas 40 peticiones por minuto). Si llegas al límite, espera o añade otro proveedor de respaldo.</li>
+<li>Revisa el script de instalación antes de ejecutarlo, como con cualquier programa de internet.</li>
+</ul>
+<h2>Enlace oficial</h2>
+<p><a href="https://github.com/Alishahryar1/free-claude-code" rel="noopener" target="_blank">github.com/Alishahryar1/free-claude-code</a></p>
+
+<footer>Si te sirvió, sígueme: cada día explico tecnología en español, sin humo.<br>
+<a href="https://instagram.com/stiwall" rel="noopener" target="_blank">Instagram @stiwall</a> ·
+<a href="https://www.tiktok.com/@stiwallabs" rel="noopener" target="_blank">TikTok @stiwallabs</a> ·
+<a href="/guias/">Todas las guías</a></footer>
+</main></body></html>
