@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edita PDF gratis con Stirling-PDF: unir, dividir, comprimir y firmar · Stiwall Labs</title>
+<meta name="description" content="Guía gratuita de Stiwall Labs: Stirling-PDF, más de cincuenta herramientas de PDF gratis en tu propio equipo.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0E14;--ink2:#111723;--line:#232c3b;--text:#EAF0F8;--muted:#9AA6B8;--sig:#FFD400;--cob:#4D7CFE}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 'Geist','Inter',system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;align-items:center;gap:10px;font:500 13px/1 'Geist Mono','JetBrains Mono',monospace;color:var(--muted);margin-bottom:28px}
+.top a{color:var(--muted);text-decoration:none}
+.palabra{display:inline-block;background:var(--sig);color:var(--ink);font:700 13px/1 'Geist Mono','JetBrains Mono',monospace;padding:6px 9px;border-radius:6px;letter-spacing:.04em}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-.02em;margin:14px 0 6px;font-weight:700;text-wrap:balance}
+.meta{color:var(--muted);font-size:14px;margin:0 0 26px}
+h2{font-size:20px;margin:34px 0 10px;font-weight:650}
+p{margin:0 0 14px}
+a{color:var(--cob)}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+code{font:500 14px/1.5 'Geist Mono','JetBrains Mono',monospace;background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+pre{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:10px 0 16px}
+pre code{background:none;border:0;padding:0;white-space:pre-wrap;word-break:break-all}
+.caja{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.caja p:last-child{margin:0}
+.lista-guias{list-style:none;padding:0}
+.lista-guias li{margin:0 0 10px}
+.lista-guias a{display:block;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--text);text-decoration:none;font-weight:600}
+.lista-guias span{display:block;color:var(--muted);font-weight:400;font-size:14px;margin-top:4px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--text)}
+@media print{:root{--ink:#fff;--ink2:#fff;--line:#bbb;--text:#111;--muted:#555;--cob:#1a3fb0}body{font-size:12pt}.palabra{border:1px solid #111;background:#fff;color:#111}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<div class="top"><a href="/">stiwall.dev</a><span>/</span><a href="/guias/">guías</a></div>
+<span class="palabra">PDF</span>
+<h1>Edita PDF gratis con Stirling-PDF: unir, dividir, comprimir y firmar</h1>
+<p class="meta">Stiwall Labs · @stiwall · 13-dic-2026</p>
+
+<h2>Qué es</h2>
+<p>Stirling-PDF es una aplicación gratuita para trabajar con PDF: unir, dividir, comprimir, convertir y firmar, con más de cincuenta herramientas en una sola app. Su núcleo es gratis y de código abierto (open-core), con 98.755 estrellas en GitHub al 13-dic-2026. Reemplaza lo que mucha gente paga en Adobe Acrobat Pro, que cuesta US$19.99 al mes con plan anual, solo para unir dos PDF, firmar uno o comprimir el que no deja enviar.</p>
+<h2>Qué necesitas</h2>
+<ul>
+<li>Tu computadora (Windows, Mac o Linux) para la app de escritorio, o solo el navegador para usarlo en línea.</li>
+<li>Sin tarjeta y sin suscripción para lo esencial.</li>
+<li>Opcional, para equipos: Docker en tu propio servidor.</li>
+</ul>
+<h2>Paso a paso</h2>
+<ol>
+<li>Descarga la app oficial desde <a href="https://github.com/Stirling-Tools/Stirling-PDF/releases" rel="noopener" target="_blank">github.com/Stirling-Tools/Stirling-PDF/releases</a> (elige el instalador de tu sistema) o entra desde el navegador en <a href="https://stirlingpdf.com" rel="noopener" target="_blank">stirlingpdf.com</a>. Descarga solo de esos enlaces oficiales.</li>
+<li>Instala y abre Stirling-PDF. Verás la lista de herramientas.</li>
+<li><strong>Unir:</strong> elige «Merge» (unir), arrastra los PDF en el orden que quieras y descarga el resultado en un solo archivo.</li>
+<li><strong>Dividir:</strong> elige «Split» (dividir), sube el PDF y escoge si lo partes por páginas o por rangos (por ejemplo, de la página 1 a la 3).</li>
+<li><strong>Comprimir:</strong> elige «Compress» (comprimir), sube el PDF que no te deja enviar y baja el nivel de calidad solo lo necesario; descargas una copia más ligera.</li>
+<li><strong>Firmar:</strong> elige «Sign» (firmar), dibuja tu firma o sube una imagen de ella, colócala donde va y descarga el PDF firmado.</li>
+<li><strong>Convertir:</strong> elige la conversión que necesites (PDF a Word, Word a PDF, imágenes a PDF y más), arrastra el archivo y descarga el resultado.</li>
+</ol>
+<h2>Privacidad: trabaja en tu equipo</h2>
+<div class="caja"><p>Con la app de escritorio, Stirling-PDF trabaja en tu propio equipo: tu contrato, tu factura o tu cédula escaneada no viajan a un servidor desconocido, como sí pasa cuando subes el archivo a una página web cualquiera de «PDF gratis». Para documentos sensibles, usa siempre la app local.</p></div>
+<h2>Cuidados importantes (bloque honesto)</h2>
+<ul>
+<li>Es gratis en su núcleo; algunas funciones avanzadas de inteligencia artificial y de equipo sí son de pago.</li>
+<li>Si lo montas para mucha gente hay límites del plan gratis. Para tu uso diario, te sobra.</li>
+<li>Descarga solo desde los enlaces oficiales de abajo; hay páginas que imitan el nombre.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<ul>
+<li><strong>¿Necesito pagar para unir o firmar?</strong> No, eso es parte del núcleo gratis.</li>
+<li><strong>¿Funciona sin internet?</strong> La app de escritorio sí, trabaja en tu equipo.</li>
+<li><strong>¿Sirve para mi negocio?</strong> Sí, para el uso diario. Si lo quieres para todo un equipo en tu servidor, revisa los límites del plan gratis.</li>
+</ul>
+<h2>Enlaces oficiales</h2>
+<ul>
+<li>Proyecto: <a href="https://github.com/Stirling-Tools/Stirling-PDF" rel="noopener" target="_blank">github.com/Stirling-Tools/Stirling-PDF</a></li>
+<li>Descargas: <a href="https://github.com/Stirling-Tools/Stirling-PDF/releases" rel="noopener" target="_blank">github.com/Stirling-Tools/Stirling-PDF/releases</a></li>
+<li>Sitio oficial: <a href="https://stirlingpdf.com" rel="noopener" target="_blank">stirlingpdf.com</a></li>
+</ul>
+
+<footer>Si te sirvió, sígueme: cada día explico tecnología en español, sin humo.<br>
+<a href="https://instagram.com/stiwall" rel="noopener" target="_blank">Instagram @stiwall</a> ·
+<a href="https://www.tiktok.com/@stiwallabs" rel="noopener" target="_blank">TikTok @stiwallabs</a> ·
+<a href="/guias/">Todas las guías</a></footer>
+</main></body></html>
