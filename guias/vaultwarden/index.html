@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestor de contraseñas gratis para tu familia sin pagar mensualidad · Stiwall Labs</title>
+<meta name="description" content="Gestor de contraseñas gratis para tu familia sin pagar mensualidad: Vaultwarden en tu propio servidor con las apps oficiales de Bitwarden. Guía paso a paso.">
+<meta property="og:title" content="Gestor de contraseñas gratis para tu familia sin pagar mensualidad · Stiwall Labs">
+<meta property="og:description" content="Gestor de contraseñas gratis para tu familia sin pagar mensualidad: Vaultwarden en tu propio servidor con las apps oficiales de Bitwarden. Guía paso a paso.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0E14;--ink2:#111723;--line:#232c3b;--text:#EAF0F8;--muted:#9AA6B8;--sig:#FFD400;--cob:#4D7CFE}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 'Geist','Inter',system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;align-items:center;gap:10px;font:500 13px/1 'Geist Mono','JetBrains Mono',monospace;color:var(--muted);margin-bottom:28px}
+.top a{color:var(--muted);text-decoration:none}
+.palabra{display:inline-block;background:var(--sig);color:var(--ink);font:700 13px/1 'Geist Mono','JetBrains Mono',monospace;padding:6px 9px;border-radius:6px;letter-spacing:.04em}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-.02em;margin:14px 0 6px;font-weight:700;text-wrap:balance}
+.meta{color:var(--muted);font-size:14px;margin:0 0 26px}
+h2{font-size:20px;margin:34px 0 10px;font-weight:650}
+p{margin:0 0 14px}
+a{color:var(--cob)}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+code{font:500 14px/1.5 'Geist Mono','JetBrains Mono',monospace;background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+pre{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:10px 0 16px}
+pre code{background:none;border:0;padding:0;white-space:pre-wrap;word-break:break-all}
+.caja{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.caja p:last-child{margin:0}
+.lista-guias{list-style:none;padding:0}
+.lista-guias li{margin:0 0 10px}
+.lista-guias a{display:block;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--text);text-decoration:none;font-weight:600}
+.lista-guias span{display:block;color:var(--muted);font-weight:400;font-size:14px;margin-top:4px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--text)}
+@media print{:root{--ink:#fff;--ink2:#fff;--line:#bbb;--text:#111;--muted:#555;--cob:#1a3fb0}body{font-size:12pt}.palabra{border:1px solid #111;background:#fff;color:#111}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<div class="top"><a href="/">stiwall.dev</a><span>/</span><a href="/guias/">guías</a></div>
+<span class="palabra">CLAVES</span>
+<h1>Gestor de contraseñas gratis para tu familia sin pagar mensualidad</h1>
+<p class="meta">Stiwall Labs · @stiwall · 17-dic-2026</p>
+
+<p>Vaultwarden es un servidor de contraseñas gratis y de código abierto compatible con las aplicaciones oficiales de Bitwarden. Tus claves viven en tu propio servidor, no en la nube de otro, y puedes compartirlas con tu familia y tu equipo sin pagar el plan familiar de Bitwarden (US$47,88 al año para hasta 6 personas).</p>
+<h2>Qué necesitas</h2>
+<ul>
+<li>Un servidor pequeño, una Raspberry Pi o una computadora que quede encendida, con Docker.</li>
+<li>Un dominio o subdominio propio (por ejemplo, claves.tudominio.com) con HTTPS. Las apps de Bitwarden exigen conexión segura.</li>
+<li>La app oficial de Bitwarden en tu teléfono y la extensión del navegador.</li>
+</ul>
+<h2>Instalación oficial con Docker</h2>
+<ol>
+<li>Arranca el contenedor oficial:
+<pre><code>docker run -d --name vaultwarden -e DOMAIN="https://claves.tudominio.com" -v /vw-data/:/data/ -p 127.0.0.1:8000:80 --restart unless-stopped vaultwarden/server:latest</code></pre></li>
+<li>Pon un proxy inverso con HTTPS delante (Caddy, Nginx Proxy Manager o Traefik) apuntando tu dominio al puerto 8000. Sin HTTPS las apps no conectan.</li>
+<li>Abre tu dominio en el navegador y crea tu cuenta con una clave maestra larga que no uses en ningún otro sitio. Apúntala en papel: si la pierdes, nadie puede recuperar tu bóveda.</li>
+<li><strong>El paso que casi todos olvidan:</strong> apenas crees tu cuenta, cierra los registros nuevos añadiendo <code>-e SIGNUPS_ALLOWED=false</code> y reinicia el contenedor. Si lo dejas abierto, cualquiera puede crear cuenta en tu servidor.</li>
+<li>Invita a tu familia desde la bóveda web con una organización, o abre los registros solo un momento para que se registren y ciérralos otra vez.</li>
+</ol>
+<h2>Conectar las apps de Bitwarden</h2>
+<ol>
+<li>En la app oficial, antes de iniciar sesión toca el engranaje o «Accediendo a: bitwarden.com» y elige servidor autohospedado.</li>
+<li>Escribe la dirección de tu servidor y guarda.</li>
+<li>Inicia sesión con tu correo y tu clave maestra. Repite en la extensión del navegador y en la computadora.</li>
+<li>Activa la verificación en dos pasos (2FA) apenas entres.</li>
+</ol>
+<h2>Cuidados importantes</h2>
+<ul>
+<li>No es un producto oficial de Bitwarden y nadie te da soporte: copias de seguridad, actualizaciones y tu clave maestra son tu responsabilidad.</li>
+<li>Haz copia automática de la carpeta <code>/vw-data/</code> y prueba restaurarla. Si ese disco muere sin copia, tus claves mueren con él.</li>
+<li>Nunca uses una instancia pública de Vaultwarden de un desconocido: tus claves cifradas vivirían en su servidor.</li>
+<li>Actualiza el contenedor con regularidad.</li>
+</ul>
+<h2>Enlaces oficiales</h2>
+<p><a href="https://github.com/dani-garcia/vaultwarden" rel="noopener" target="_blank">github.com/dani-garcia/vaultwarden</a> · <a href="https://github.com/dani-garcia/vaultwarden/wiki" rel="noopener" target="_blank">Wiki de instalación</a></p>
+
+<footer>Si te sirvió, sígueme: cada día explico tecnología en español, sin humo.<br>
+<a href="https://instagram.com/stiwall" rel="noopener" target="_blank">Instagram @stiwall</a> ·
+<a href="https://www.tiktok.com/@stiwallabs" rel="noopener" target="_blank">TikTok @stiwallabs</a> ·
+<a href="/guias/">Todas las guías</a></footer>
+</main></body></html>
