@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guardar fotos sin pagar Google cada mes con Immich · Stiwall Labs</title>
+<meta name="description" content="Guardar fotos sin pagar Google cada mes: Immich es tu propio Google Fotos gratis en tu casa, con respaldo automático y cuentas para tu familia, más tu propio Netflix con Jellyfin. Guía paso a paso.">
+<meta property="og:title" content="Guardar fotos sin pagar Google cada mes con Immich · Stiwall Labs">
+<meta property="og:description" content="Guardar fotos sin pagar Google cada mes: Immich es tu propio Google Fotos gratis en tu casa, con respaldo automático y cuentas para tu familia, más tu propio Netflix con Jellyfin. Guía paso a paso.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0E14;--ink2:#111723;--line:#232c3b;--text:#EAF0F8;--muted:#9AA6B8;--sig:#FFD400;--cob:#4D7CFE}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 'Geist','Inter',system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;align-items:center;gap:10px;font:500 13px/1 'Geist Mono','JetBrains Mono',monospace;color:var(--muted);margin-bottom:28px}
+.top a{color:var(--muted);text-decoration:none}
+.palabra{display:inline-block;background:var(--sig);color:var(--ink);font:700 13px/1 'Geist Mono','JetBrains Mono',monospace;padding:6px 9px;border-radius:6px;letter-spacing:.04em}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-.02em;margin:14px 0 6px;font-weight:700;text-wrap:balance}
+.meta{color:var(--muted);font-size:14px;margin:0 0 26px}
+h2{font-size:20px;margin:34px 0 10px;font-weight:650}
+p{margin:0 0 14px}
+a{color:var(--cob)}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+code{font:500 14px/1.5 'Geist Mono','JetBrains Mono',monospace;background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+pre{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:10px 0 16px}
+pre code{background:none;border:0;padding:0;white-space:pre-wrap;word-break:break-all}
+.caja{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.caja p:last-child{margin:0}
+.lista-guias{list-style:none;padding:0}
+.lista-guias li{margin:0 0 10px}
+.lista-guias a{display:block;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--text);text-decoration:none;font-weight:600}
+.lista-guias span{display:block;color:var(--muted);font-weight:400;font-size:14px;margin-top:4px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--text)}
+@media print{:root{--ink:#fff;--ink2:#fff;--line:#bbb;--text:#111;--muted:#555;--cob:#1a3fb0}body{font-size:12pt}.palabra{border:1px solid #111;background:#fff;color:#111}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<div class="top"><a href="/">stiwall.dev</a><span>/</span><a href="/guias/">guías</a></div>
+<span class="palabra">FOTOS</span>
+<h1>Guardar fotos sin pagar Google cada mes con Immich</h1>
+<p class="meta">Stiwall Labs · @stiwall · 18-dic-2026</p>
+
+<p>Immich es gratis y de código abierto: tu propio Google Fotos en una computadora tuya. Respaldo automático desde el teléfono, búsqueda por cara, lugar y contenido, y cuentas privadas para tu familia, sin mensualidad de almacenamiento. Esa misma computadora con Jellyfin te da tu propio Netflix: tus películas y series en tu televisor.</p>
+<h2>Qué necesitas</h2>
+<ul>
+<li>Una computadora o servidor en casa encendido, Linux 64 bits, con Docker y Compose. Immich pide mínimo 6 GB de RAM, recomendado 8 GB, y disco con espacio para tus fotos.</li>
+<li>La app Immich en tu teléfono (iOS o Android).</li>
+<li>Para Jellyfin: tu televisor o un dispositivo con la app Jellyfin.</li>
+</ul>
+<h2>Instalación de Immich</h2>
+<ol>
+<li>Sigue la guía oficial de Docker Compose en <a href="https://docs.immich.app/install/docker-compose" rel="noopener" target="_blank">docs.immich.app/install/docker-compose</a>: descarga <code>docker-compose.yml</code> y <code>.env</code>, define <code>UPLOAD_LOCATION</code> y la contraseña de la base de datos.</li>
+<li>Arranca con <code>docker compose up -d</code>.</li>
+<li>Abre <code>http://IP-DE-TU-COMPUTADORA:2283</code> y crea tu cuenta administradora.</li>
+<li>Instala la app, conecta a tu servidor y activa el respaldo automático.</li>
+<li>Invita a tu familia: cada quien su cuenta y su biblioteca privada.</li>
+</ol>
+<h2>Tu propio Netflix con Jellyfin</h2>
+<ol>
+<li>Instala Jellyfin con Docker siguiendo la guía oficial: <a href="https://jellyfin.org/docs/general/installation/container" rel="noopener" target="_blank">jellyfin.org/docs/general/installation/container</a></li>
+<li>Apunta tus carpetas de películas y series y crea tu usuario.</li>
+<li>Instala la app Jellyfin en tu televisor y entra con tu servidor.</li>
+</ol>
+<h2>Cuidados importantes</h2>
+<ul>
+<li><strong>Immich no es copia de seguridad por sí solo:</strong> haz una segunda copia fuera de casa. Si ese disco muere sin copia, pierdes todo.</li>
+<li>Nunca expongas el puerto 2283 directo a internet sin protección; usa VPN o un proxy con HTTPS y acceso controlado.</li>
+<li>Actualizaciones y discos son tu responsabilidad.</li>
+</ul>
+<h2>Enlaces oficiales</h2>
+<p><a href="https://immich.app" rel="noopener" target="_blank">immich.app</a> · <a href="https://github.com/immich-app/immich" rel="noopener" target="_blank">github.com/immich-app/immich</a> · <a href="https://jellyfin.org" rel="noopener" target="_blank">jellyfin.org</a></p>
+
+<footer>Si te sirvió, sígueme: cada día explico tecnología en español, sin humo.<br>
+<a href="https://instagram.com/stiwall" rel="noopener" target="_blank">Instagram @stiwall</a> ·
+<a href="https://www.tiktok.com/@stiwallabs" rel="noopener" target="_blank">TikTok @stiwallabs</a> ·
+<a href="/guias/">Todas las guías</a></footer>
+</main></body></html>
