@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasar audio a texto gratis sin subir tu grabación con Whisper · Stiwall Labs</title>
+<meta name="description" content="Cómo pasar una clase, reunión o video a texto gratis con Whisper en tu computadora, sin subir el audio: instalación paso a paso y subtítulos.">
+<meta property="og:title" content="Pasar audio a texto gratis sin subir tu grabación con Whisper · Stiwall Labs">
+<meta property="og:description" content="Cómo pasar una clase, reunión o video a texto gratis con Whisper en tu computadora, sin subir el audio: instalación paso a paso y subtítulos.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0E14;--ink2:#111723;--line:#232c3b;--text:#EAF0F8;--muted:#9AA6B8;--sig:#FFD400;--cob:#4D7CFE}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 'Geist','Inter',system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;align-items:center;gap:10px;font:500 13px/1 'Geist Mono','JetBrains Mono',monospace;color:var(--muted);margin-bottom:28px}
+.top a{color:var(--muted);text-decoration:none}
+.palabra{display:inline-block;background:var(--sig);color:var(--ink);font:700 13px/1 'Geist Mono','JetBrains Mono',monospace;padding:6px 9px;border-radius:6px;letter-spacing:.04em}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-.02em;margin:14px 0 6px;font-weight:700;text-wrap:balance}
+.meta{color:var(--muted);font-size:14px;margin:0 0 26px}
+h2{font-size:20px;margin:34px 0 10px;font-weight:650}
+p{margin:0 0 14px}
+a{color:var(--cob)}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+code{font:500 14px/1.5 'Geist Mono','JetBrains Mono',monospace;background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+pre{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:10px 0 16px}
+pre code{background:none;border:0;padding:0;white-space:pre-wrap;word-break:break-all}
+.caja{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.caja p:last-child{margin:0}
+.lista-guias{list-style:none;padding:0}
+.lista-guias li{margin:0 0 10px}
+.lista-guias a{display:block;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--text);text-decoration:none;font-weight:600}
+.lista-guias span{display:block;color:var(--muted);font-weight:400;font-size:14px;margin-top:4px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--text)}
+@media print{:root{--ink:#fff;--ink2:#fff;--line:#bbb;--text:#111;--muted:#555;--cob:#1a3fb0}body{font-size:12pt}.palabra{border:1px solid #111;background:#fff;color:#111}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<div class="top"><a href="/">stiwall.dev</a><span>/</span><a href="/guias/">guías</a></div>
+<span class="palabra">TEXTO</span>
+<h1>Pasar audio a texto gratis sin subir tu grabación con Whisper</h1>
+<p class="meta">Stiwall Labs · @stiwall · 22-dic-2026</p>
+
+<p>¿Grabaste una clase, una reunión o una entrevista y no quieres oírla otra vez</p>
+<p>para copiarla? Con Whisper, el programa gratuito de OpenAI, tu computadora</p>
+<p>convierte el audio en texto sola. Sin pagar cada mes y sin subir tu grabación</p>
+<p>a ninguna página: el audio nunca sale de tu computadora.</p>
+<p>En mi prueba, una nota rápida y con ruido de veintinueve segundos tardó</p>
+<p>veinticinco segundos en transcribirse en mi servidor y salió casi perfecta.</p>
+<h2>Lo único que necesitas</h2>
+<ul>
+<li>Una computadora (Windows, Mac o Linux).</li>
+<li>Tu archivo de audio o video: MP3, WAV, M4A, MP4 y otros formatos comunes.</li>
+<li>Unos quince minutos la primera vez para instalar. Después, cada</li>
+</ul>
+<p>transcripción es copiar un comando y esperar.</p>
+<h2>Paso 1: instala Python</h2>
+<p>Python es el programa que hace funcionar a Whisper. Es gratis.</p>
+<ul>
+<li><strong>Windows:</strong> entra a python.org/downloads, descarga Python y al instalar</li>
+</ul>
+<p>marca la casilla <strong>«Add python.exe to PATH»</strong> antes de darle a instalar.</p>
+<p>Ese detalle es el que más se olvida y el que más errores causa.</p>
+<ul>
+<li><strong>Mac:</strong> entra a python.org/downloads y descarga el instalador para Mac.</li>
+<li><strong>Linux:</strong> casi seguro ya lo tienes. En la terminal escribe</li>
+</ul>
+<p><code>python3 --version</code>.</p>
+<p>Para comprobar que quedó bien, abre la terminal (en Windows busca</p>
+<p>«PowerShell» en el menú de inicio; en Mac busca «Terminal») y escribe:</p>
+<pre><code>python --version</code></pre>
+<p>Si responde con un número de versión, vas bien.</p>
+<h2>Paso 2: instala ffmpeg</h2>
+<p>ffmpeg es el programa que lee tu archivo de audio. También es gratis.</p>
+<ul>
+<li><strong>Windows:</strong> en PowerShell escribe <code>winget install ffmpeg</code> y acepta.</li>
+</ul>
+<p>Cierra y vuelve a abrir PowerShell al terminar.</p>
+<ul>
+<li><strong>Mac:</strong> si tienes Homebrew, escribe <code>brew install ffmpeg</code>. Si no,</li>
+</ul>
+<p>descárgalo de ffmpeg.org/download.html.</p>
+<ul>
+<li><strong>Linux (Ubuntu/Debian):</strong> <code>sudo apt install ffmpeg</code>.</li>
+</ul>
+<p>Comprueba con:</p>
+<pre><code>ffmpeg -version</code></pre>
+<h2>Paso 3: instala Whisper</h2>
+<p>En la misma terminal, copia este comando completo y dale Enter:</p>
+<pre><code>pip install -U openai-whisper</code></pre>
+<p>Tarda unos minutos la primera vez porque descarga lo que necesita. Si en tu</p>
+<p>computadora el comando <code>pip</code> no responde, prueba con <code>pip3</code>.</p>
+<h2>Paso 4: pasa tu audio a texto</h2>
+<p>Pon tu archivo en una carpeta fácil, por ejemplo en Descargas. En la</p>
+<p>terminal, entra a esa carpeta y escribe:</p>
+<pre><code>whisper clase.mp3 --language Spanish --model small</code></pre>
+<p>Cambia <code>clase.mp3</code> por el nombre de tu archivo. La primera vez descarga el</p>
+<p>modelo (el «cerebro» que escucha); las siguientes ya no.</p>
+<p>Al terminar, en la misma carpeta aparecen varios archivos con el mismo</p>
+<p>nombre. El que quieres es <strong>clase.txt</strong>: ahí está tu transcripción completa,</p>
+<p>lista para buscar una frase, copiar o resumir.</p>
+<h2>¿Qué modelo elijo?</h2>
+<ul>
+<li><code>tiny</code> y <code>base</code>: los más rápidos, pero se equivocan más.</li>
+<li><code>small</code>: el equilibrio que recomiendo para empezar. Buena calidad en</li>
+</ul>
+<p>español y no exige una computadora potente.</p>
+<ul>
+<li><code>medium</code>: más preciso, ideal si el audio tiene ruido, pero tarda más.</li>
+</ul>
+<p>Es el que usé en la prueba del video.</p>
+<ul>
+<li><code>large</code>: el más preciso y el más lento; solo si tu computadora es fuerte.</li>
+</ul>
+<p>Si tu grabación se oye mal, sube de modelo antes de rendirte: la diferencia</p>
+<p>se nota.</p>
+<h2>Subtítulos para tus videos, de paso</h2>
+<p>Whisper también crea el archivo de subtítulos solo. Con el mismo comando</p>
+<p>obtienes <strong>clase.srt</strong>, que puedes subir a YouTube, Instagram o tu editor de</p>
+<p>video y los subtítulos quedan sincronizados con la voz. Si solo quieres el</p>
+<p>archivo de subtítulos:</p>
+<pre><code>whisper video.mp4 --language Spanish --model small --output_format srt</code></pre>
+<h2>Trucos que ayudan</h2>
+<ul>
+<li><strong>Audio con ruido:</strong> acércate al micrófono al grabar cuando puedas y usa</li>
+</ul>
+<p>el modelo <code>medium</code>. En la prueba del video, aun con ruido y hablando</p>
+<p>rápido, el texto salió casi perfecto.</p>
+<ul>
+<li><strong>Varias grabaciones:</strong> puedes pasar varios archivos en un solo comando,</li>
+</ul>
+<p>separados por un espacio.</p>
+<ul>
+<li><strong>Buscar una frase:</strong> abre el archivo .txt y usa Ctrl+F (o Cmd+F en Mac).</li>
+</ul>
+<p>Encuentras el minuto exacto sin oír la grabación completa.</p>
+<ul>
+<li><strong>La primera vez tarda más:</strong> está descargando el modelo. No está roto.</li>
+</ul>
+<h2>Privacidad</h2>
+<p>Todo el trabajo pasa dentro de tu computadora. Whisper no sube tu audio a</p>
+<p>internet ni lo comparte con nadie, así que sirve para reuniones, clases,</p>
+<p>entrevistas y notas privadas. La única descarga es el programa y el modelo</p>
+<p>la primera vez.</p>
+<h2>Si algo falla</h2>
+<ul>
+<li><strong>«whisper no se reconoce como comando»:</strong> cierra y abre la terminal. En</li>
+</ul>
+<p>Windows, casi siempre es la casilla «Add python.exe to PATH» del paso 1;</p>
+<p>reinstala Python marcándola.</p>
+<ul>
+<li><strong>Error de ffmpeg:</strong> revisa el paso 2 y comprueba con <code>ffmpeg -version</code>.</li>
+<li><strong>Tarda demasiado:</strong> baja el modelo a <code>small</code> o <code>base</code>, o cierra otros</li>
+</ul>
+<p>programas pesados mientras transcribe.</p>
+<ul>
+<li><strong>El texto sale en otro idioma:</strong> agrega <code>--language Spanish</code> al comando,</li>
+</ul>
+<p>como en los ejemplos de arriba.</p>
+<p>Guía de Stiwall Labs (@stiwall). Herramienta: Whisper, de OpenAI, gratuita y</p>
+<p>de código abierto (github.com/openai/whisper).</p>
+
+<footer>Si te sirvió, sígueme: cada día explico tecnología en español, sin humo.<br>
+<a href="https://instagram.com/stiwall" rel="noopener" target="_blank">Instagram @stiwall</a> ·
+<a href="https://www.tiktok.com/@stiwallabs" rel="noopener" target="_blank">TikTok @stiwallabs</a> ·
+<a href="/guias/">Todas las guías</a></footer>
+</main></body></html>
