@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quitar los anuncios de las páginas en tu Android gratis con AdGuard DNS · Stiwall Labs</title>
+<meta name="description" content="Quitar anuncios en Android gratis y sin instalar nada: escribe dns.adguard-dns.com en DNS privado y limpia las páginas que lees. Paso a paso y cómo volver atrás.">
+<meta property="og:title" content="Quitar los anuncios de las páginas en tu Android gratis con AdGuard DNS · Stiwall Labs">
+<meta property="og:description" content="Quitar anuncios en Android gratis y sin instalar nada: escribe dns.adguard-dns.com en DNS privado y limpia las páginas que lees. Paso a paso y cómo volver atrás.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0E14;--ink2:#111723;--line:#232c3b;--text:#EAF0F8;--muted:#9AA6B8;--sig:#FFD400;--cob:#4D7CFE}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 'Geist','Inter',system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+.top{display:flex;align-items:center;gap:10px;font:500 13px/1 'Geist Mono','JetBrains Mono',monospace;color:var(--muted);margin-bottom:28px}
+.top a{color:var(--muted);text-decoration:none}
+.palabra{display:inline-block;background:var(--sig);color:var(--ink);font:700 13px/1 'Geist Mono','JetBrains Mono',monospace;padding:6px 9px;border-radius:6px;letter-spacing:.04em}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-.02em;margin:14px 0 6px;font-weight:700;text-wrap:balance}
+.meta{color:var(--muted);font-size:14px;margin:0 0 26px}
+h2{font-size:20px;margin:34px 0 10px;font-weight:650}
+p{margin:0 0 14px}
+a{color:var(--cob)}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+code{font:500 14px/1.5 'Geist Mono','JetBrains Mono',monospace;background:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+pre{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:10px 0 16px}
+pre code{background:none;border:0;padding:0;white-space:pre-wrap;word-break:break-all}
+.caja{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.caja p:last-child{margin:0}
+.lista-guias{list-style:none;padding:0}
+.lista-guias li{margin:0 0 10px}
+.lista-guias a{display:block;background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--text);text-decoration:none;font-weight:600}
+.lista-guias span{display:block;color:var(--muted);font-weight:400;font-size:14px;margin-top:4px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--text)}
+@media print{:root{--ink:#fff;--ink2:#fff;--line:#bbb;--text:#111;--muted:#555;--cob:#1a3fb0}body{font-size:12pt}.palabra{border:1px solid #111;background:#fff;color:#111}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<div class="top"><a href="/">stiwall.dev</a><span>/</span><a href="/guias/">guías</a></div>
+<span class="palabra">ANUNCIOS</span>
+<h1>Quitar los anuncios de las páginas en tu Android gratis con AdGuard DNS</h1>
+<p class="meta">Stiwall Labs · @stiwall · 29-dic-2026</p>
+
+<p>Lo que vas a escribir en el teléfono es esto:</p>
+<pre><code>dns.adguard-dns.com</code></pre>
+<p>Es la dirección de AdGuard DNS, un servicio público y gratuito. El DNS es la agenda que usa tu teléfono para encontrar cada página. Al cambiarla, las direcciones de anuncios que AdGuard tiene en su lista dejan de responder y el anuncio no llega a cargar.</p>
+<h2>En Android</h2>
+<ol>
+<li>Abre <strong>Ajustes</strong> y entra en <strong>Redes e Internet</strong>.</li>
+<li>Toca <strong>DNS privado</strong>. El nombre del menú cambia un poco según la marca: si no lo ves, usa el buscador de Ajustes y escribe «DNS».</li>
+<li>Elige <strong>Nombre de host del proveedor de DNS privado</strong>.</li>
+<li>Escribe <code>dns.adguard-dns.com</code>, sin espacios y sin «https».</li>
+<li>Toca <strong>Guardar</strong>.</li>
+<li>Cierra el navegador, ábrelo otra vez y entra en la misma página.</li>
+</ol>
+<h2>En iPhone</h2>
+<ol>
+<li>Abre <a href="https://adguard-dns.io/es/public-dns.html" rel="noopener" target="_blank">adguard-dns.io/es/public-dns.html</a> en Safari.</li>
+<li>Elige iOS y el <strong>servidor predeterminado</strong>. Descarga el <strong>perfil de configuración</strong>.</li>
+<li>Entra en <strong>Ajustes</strong>, toca <strong>Perfil descargado</strong> y luego <strong>Instalar</strong>.</li>
+</ol>
+<h2>Lo que no quita</h2>
+<ul>
+<li>Los anuncios de YouTube, Twitch, Facebook e Instagram. Salen del mismo sitio que el contenido, así que este método no puede separarlos.</li>
+<li>Algunas páginas dejan un hueco en blanco donde iba el anuncio.</li>
+<li>También hay anuncios más complicados que se cuelan.</li>
+</ul>
+<h2>Para volver atrás</h2>
+<p>Entra otra vez en <strong>DNS privado</strong> y elige <strong>Automático</strong>. Hazlo también si una página o el wifi de un hotel dejan de abrir.</p>
+<h2>Antes de activarlo</h2>
+<p>Las direcciones que visita tu teléfono pasan a consultarse en los servidores de AdGuard. Su política de privacidad está en su página.</p>
+<p><strong>Fuentes, leídas el 27-dic-2026:</strong> ayuda de Android de Google (support.google.com/android/answer/9654714), página oficial de AdGuard DNS (adguard-dns.io/es/public-dns.html) y el proyecto AdGuard Home (github.com/AdguardTeam/AdGuardHome).</p>
+
+<footer>Si te sirvió, sígueme: cada día explico tecnología en español, sin humo.<br>
+<a href="https://instagram.com/stiwall" rel="noopener" target="_blank">Instagram @stiwall</a> ·
+<a href="https://www.tiktok.com/@stiwallabs" rel="noopener" target="_blank">TikTok @stiwallabs</a> ·
+<a href="/guias/">Todas las guías</a></footer>
+</main></body></html>
